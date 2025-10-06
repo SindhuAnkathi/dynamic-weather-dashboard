@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Advanced Weather Dashboard</title>
+<link rel="icon" href="weather_icon.png" type="image/png">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<canvas id="weatherCanvas"></canvas>
+
+<div class="container">
+  <header>
+    <h1><i class="fa-solid fa-cloud-sun"></i> Dynamic Weather Dashboard</h1>
+    <p>Get real-time weather and 5-day forecast</p>
+    <button id="themeToggle" aria-label="Toggle theme"><i class="fa-solid fa-sun"></i> Light / Dark</button>
+  </header>
+
+  <section class="search-section">
+    <div class="input-group">
+      <input type="text" id="cityInput" placeholder="Enter city (e.g., London)">
+      <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      <button id="geoBtn"><i class="fa-solid fa-location-crosshairs"></i> Current Location</button>
+    </div>
+
+    <!-- Latitude/Longitude inputs -->
+    <div class="coords-section">
+      <input type="number" step="any" id="latInput" placeholder="Latitude">
+      <input type="number" step="any" id="lonInput" placeholder="Longitude">
+      <button id="coordsBtn"><i class="fa-solid fa-map-pin"></i> Fetch by Coordinates</button>
+    </div>
+
+    <div id="loading" class="loading hidden">Loading weather data...</div>
+    <div id="error" class="error hidden"></div>
+  </section>
+
+  <section id="weatherSection" class="weather-section hidden">
+    <div class="weather-card">
+      <div class="city-name" id="cityName"></div>
+      <img id="weatherIcon" src="" alt="Weather Icon" class="weather-icon">
+      <div class="temperature" id="temperature"></div>
+      <div class="description" id="description"></div>
+      <div class="details-grid">
+        <div class="detail-item">
+          <i class="fa-solid fa-wind detail-icon"></i>
+          <span class="label">Wind Speed</span>
+          <span id="windSpeed" class="value"></span>
+        </div>
+        <div class="detail-item">
+          <i class="fa-solid fa-droplet detail-icon"></i>
+          <span class="label">Humidity</span>
+          <span id="humidity" class="value"></span>
+        </div>
+        <div class="detail-item">
+          <i class="fa-solid fa-temperature-high detail-icon"></i>
+          <span class="label">Feels Like</span>
+          <span id="feelsLike" class="value"></span>
+        </div>
+        <div class="detail-item">
+          <i class="fa-solid fa-sun detail-icon"></i>
+          <span class="label">Sunrise</span>
+          <span id="sunrise" class="value"></span>
+        </div>
+        <div class="detail-item">
+          <i class="fa-solid fa-moon detail-icon"></i>
+          <span class="label">Sunset</span>
+          <span id="sunset" class="value"></span>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="forecast-title">5-Day Forecast</h2>
+    <div id="forecastCards" class="forecast-cards"></div>
+  </section>
+</div>
+
+<script src="script.js"></script>
+<script src="particles.js"></script>
+</body>
+</html>
